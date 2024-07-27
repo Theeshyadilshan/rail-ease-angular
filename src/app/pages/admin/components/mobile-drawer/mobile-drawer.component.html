@@ -1,0 +1,10 @@
+<div class="fixed  h-[100vh] max-sm:w-[60%] max-md:w-[40%] border-r-[1px]  md:hidden top-0 left-0 bg-white" [@drawerAnimation]="isOpen ? 'open' : 'closed'">
+    <div class="flex">
+        <button class="ml-auto py-2 px-2" (click)="closeDrawer()">
+            <fa-icon [icon]="faClose" size="lg" class="text-gray-500"></fa-icon>
+        </button>
+    </div>
+    @for (card of drawerCards; track $index) {
+    <app-drawer-item [icon]="card.icon" [name]="card.name" [url]="card.url"/> }
+</div>
+

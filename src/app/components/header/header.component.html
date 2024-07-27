@@ -1,0 +1,24 @@
+<header [class.fixed]="isAdmin" class="w-full z-10">
+  <nav class="flex bg-primary py-2 px-7 justify-between items-center">
+    <div class="flex items-center">
+      @if (isAdmin) {
+      <button class="md:hidden" (click)="handleDrawerOpen()">
+        <fa-icon [icon]="faBars" size="xl" class="text-white mr-2"></fa-icon>
+      </button>
+
+      <app-mobile-drawer
+        (drawerEvent)="handleDrawerClose()"
+        [isOpen]="isDrawerOpen"
+      />
+
+      }
+      <a routerLink="/"
+        ><img src="assets/logo.png" alt="My Image" class="w-[150px]"
+      /></a>
+    </div>
+    <div class="flex gap-3">
+      <a class="text-white font-bold" routerLink="search">Book now</a>
+      <a class="text-white font-bold" routerLink="admin">Admin</a>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,9 @@
+<section class="grid grid-cols-3 gap-5 mx-5 my-5 max-md:grid-cols-2 max-sm:grid-cols-1" [@fadeIn]>
+  @for(feature of featureCards; track feature.id) {
+  <app-feature-card
+    [title]="feature.title"
+    [desc]="feature.desc"
+    [img]="feature.img"
+  />
+  }
+</section>

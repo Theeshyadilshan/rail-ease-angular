@@ -1,0 +1,103 @@
+<div class="border-secondary border-[1px] rounded-lg p-2 mb-2">
+  <div class="flex items-center justify-between">
+    <h1 class="text-secondary font-bold">Route {{ index }}</h1>
+    <fa-icon
+      [icon]="faRemove"
+      size="lg"
+      class="text-primary"
+      (click)="removeTrainRoute()"
+    ></fa-icon>
+  </div>
+
+  @for (item of trainStations; track $index) {
+  <div class="border-[1px] border-secondary rounded-lg p-2 my-2">
+    <div class="flex items-center justify-between">
+      <h2 class="font-bold text-secondary">
+        {{ getLocationNameById(item.from.id) || "From" }}-{{
+          getLocationNameById(item.to.id) || "to"
+        }}
+      </h2>
+      <fa-icon
+        [icon]="faRemove"
+        size="lg"
+        class="text-primary"
+        (click)="removeTrainStation(item.id)"
+      ></fa-icon>
+    </div>
+    <div class="grid grid-cols-2 items-center gap-3">
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">From</label>
+          <select
+            [(ngModel)]="item.from.id"
+            name="type"
+            id="seat-type"
+            class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          >
+            <option value="select">Select</option>
+            @for (item of locations; track item.id) {
+            <option [value]="item.id">{{ item.place }}</option>
+            }
+          </select>
+      
+      </div>
+      <div>
+        <label for="" hlmLabel class="text-secondary">Arrive time</label>
+        <div class="flex items-center gap-3">
+          <input
+            type="time"
+            [(ngModel)]="item.from.departureTime"
+            hlmInput
+            class="focus-visible:ring-primary w-full mt-2 bg-white"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 items-center gap-3">
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">To</label>
+        <select
+          name="type"
+          [(ngModel)]="item.to.id"
+          id="seat-type"
+          class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        >
+          <option value="select">Select</option>
+          @for (item of locations; track item.id) {
+          <option [value]="item.id">{{ item.place }}</option>
+          }
+        </select>
+      </div>
+      <div>
+        <label for="" hlmLabel class="text-secondary">Arrive time</label>
+        <div class="flex items-center gap-3">
+          <input
+            type="time"
+            [(ngModel)]="item.to.arriveTime"
+            hlmInput
+            class="focus-visible:ring-primary w-full mt-2 bg-white"
+          />
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 items-center gap-3">
+      <div>
+        <label for="" hlmLabel class="text-secondary">Distance(km)</label>
+        <input
+          type="number"
+          min="0"
+          [(ngModel)]="item.distance"
+          hlmInput
+          class="focus-visible:ring-primary w-full mt-2 bg-white"
+        />
+      </div>
+    </div>
+  </div>
+  }
+  <div class="flex mt-3">
+    <app-icon-button
+      (click)="addStation()"
+      [icon]="faTrainSubway"
+      text="Add station"
+    />
+  </div>
+</div>

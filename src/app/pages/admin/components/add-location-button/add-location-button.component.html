@@ -1,0 +1,41 @@
+<hlm-dialog>
+  <div
+    class="flex justify-end lg:w-[60%] md:w-[80%] sm:w-[70%] max-sm:w-[80%] mx-auto pt-4 text-secondary gap-2 cursor-pointer"
+  >
+    <button brnDialogTrigger class="gap-2 flex">
+      <span>Location</span>
+      <fa-icon [icon]="faMapMarker" size="lg"></fa-icon>
+    </button>
+  </div>
+  <hlm-dialog-content *brnDialogContent="let ctx" class="bg-white">
+    <hlm-dialog-header>
+      <h3 brnDialogTitle hlm class="text-secondary font-bold">Add Location</h3>
+      <div class="max-h-[200px] overflow-y-scroll">
+        @for (item of locations; track item.id) {
+        <div class="border-b-[1px] border-secondary py-2 mx-3 flex justify-between">
+          <h2 class="text-secondary">{{ item.place }}</h2>
+          <fa-icon
+            [icon]="faRemove"
+            size="lg"
+            class="text-primary"
+            (click)="removeLocation(item.id)"
+          ></fa-icon>
+        </div>
+        }
+      </div>
+    </hlm-dialog-header>
+    <hlm-dialog-footer class="gap-3 max-md:flex-col">
+      <input
+        hlmInput
+        placeholder="Search Location"
+        class="focus-visible:ring-primary w-full"
+        type="text"
+        appCapitalizeFirst
+        [(ngModel)]="location"
+      />
+      <button hlmBtn type="button" class="text-white" (click)="addLocation()">
+        Add
+      </button>
+    </hlm-dialog-footer>
+  </hlm-dialog-content>
+</hlm-dialog>

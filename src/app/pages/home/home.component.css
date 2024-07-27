@@ -1,0 +1,4 @@
+
+.para:has(+ .book-now:hover) {
+    margin-bottom: 10px;
+}

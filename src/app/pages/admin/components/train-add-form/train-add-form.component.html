@@ -1,0 +1,233 @@
+<div>
+  <app-add-location-button
+    (onAddLocation)="addLocation($event)"
+    [locations]="locations"
+  />
+  <form
+    action=""
+    class="lg:w-[60%] md:w-[80%] sm:w-[70%] max-sm:w-[90%] mx-auto mt-5"
+  >
+    <div>
+      <h4 class="text-secondary">Train Name</h4>
+      <input
+        type="text"
+        hlmInput
+        class="focus-visible:ring-primary w-full"
+        [(ngModel)]="trainDetails.name"
+        name="name"
+      />
+    </div>
+    <div>
+      <h4 class="text-secondary mt-3">Base Price(rs)</h4>
+      <input
+        type="number"
+        min="1"
+        name="price"
+        [(ngModel)]="trainDetails.price"
+        [ngModelOptions]="{ standalone: true }"
+        hlmInput
+        class="focus-visible:ring-primary mt-2"
+      />
+    </div>
+    <div class="my-2 flex flex-col">
+      <div
+        class="bg-gray-300 px-3 py-3 rounded-xl"
+        [class.hidden]="trainRoutes.length === 0"
+      >
+        @for (item of trainRoutes; track $index) {
+        <app-railway-timetable
+          [index]="$index + 1"
+          (onAddStation)="addTrainStation($event)"
+          [trainStations]="item.routes"
+          [routeId]="item.id"
+          (onRemoveTrainRoute)="removeTrainRoute($event)"
+          (onRemoveTrainStation)="removeTrainStation($event)"
+          [locations]="locations"
+          l
+        />
+        }
+      </div>
+
+      <div>
+        <app-icon-button
+          [icon]="faMap"
+          text="Add route"
+          class="inline-block mt-3"
+          (click)="addTrainRoute()"
+        />
+      </div>
+    </div>
+    <!-- first class -->
+    <h4 class="text-secondary my-3">First Class</h4>
+    <div class="grid grid-cols-3 gap-3 mt-3 max-sm:grid-cols-1">
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">No coaches</label>
+        <input
+          type="number"
+          min="1"
+          name="coaches"
+          (input)="validateInput($event, 'firstClass')"
+          [(ngModel)]="trainDetails.firstClass.coaches"
+          [ngModelOptions]="{ standalone: true }"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+        />
+      </div>
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary"
+          >No Sheets per coach</label
+        >
+        <input
+          type="number"
+          min="1"
+          name="seats"
+          (input)="validateInput($event, 'firstClass')"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="trainDetails.firstClass.seats"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">Seat Type</label>
+        <select
+          [(ngModel)]="trainDetails.firstClass.type"
+          name="type"
+          [ngModelOptions]="{ standalone: true }"
+          id="seat-type"
+          class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        >
+          <option value="2">Double Seat</option>
+          <option value="3">Triple Seat</option>
+        </select>
+      </div>
+    </div>
+    <!-- second class -->
+    <h4 class="text-secondary my-3">Second Class</h4>
+    <div class="grid grid-cols-3 gap-3 mt-3 max-sm:grid-cols-1">
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">No coaches</label>
+        <input
+          type="number"
+          min="1"
+          name="coaches"
+          (input)="validateInput($event, 'secondClass')"
+          [ngModelOptions]="{ standalone: true }"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+          [(ngModel)]="trainDetails.secondClass.coaches"
+          name="coaches"
+        />
+      </div>
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary"
+          >No Sheets per coach</label
+        >
+        <input
+          type="number"
+          min="1"
+          name="seats"
+          (input)="validateInput($event, 'secondClass')"
+          [ngModelOptions]="{ standalone: true }"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+          [(ngModel)]="trainDetails.secondClass.seats"
+          name="seats"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">Seat Type</label>
+        <select
+          [(ngModel)]="trainDetails.secondClass.type"
+          [ngModelOptions]="{ standalone: true }"
+          id="seat-type"
+          class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        >
+          <option value="2">Double Seat</option>
+          <option value="3">Triple Seat</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- third class -->
+    <h4 class="text-secondary my-3">Third Class</h4>
+    <div class="grid grid-cols-3 gap-3 mt-3 max-sm:grid-cols-1">
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">No coaches</label>
+        <input
+          [ngModelOptions]="{ standalone: true }"
+          type="number"
+          min="1"
+          name="coaches"
+          (input)="validateInput($event, 'thirdClass')"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+          [(ngModel)]="trainDetails.thirdClass.coaches"
+        />
+      </div>
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary"
+          >No Sheets per coach</label
+        >
+        <input
+          type="number"
+          min="1"
+          name="seats"
+          (input)="validateInput($event, 'thirdClass')"
+          [ngModelOptions]="{ standalone: true }"
+          hlmInput
+          class="focus-visible:ring-primary mt-2"
+          [(ngModel)]="trainDetails.thirdClass.seats"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <label for="" hlmLabel class="text-secondary">Seat Type</label>
+        <select
+          [ngModelOptions]="{ standalone: true }"
+          [(ngModel)]="trainDetails.thirdClass.type"
+          id="seat-type"
+          class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+        >
+          <option value="2">Double Seat</option>
+          <option value="3">Triple Seat</option>
+        </select>
+      </div>
+    </div>
+  </form>
+  <!-- preview -->
+</div>
+<div class="grid grid-cols-3 gap-5 mx-5 mt-5 max-sm:grid-cols-1">
+  <div>
+    <h3 class="text-secondary">First Class</h3>
+    <app-train-preview
+      [coaches]="+trainDetails.firstClass.coaches"
+      [seats]="+trainDetails.firstClass.seats"
+      [type]="+trainDetails.firstClass.type"
+    ></app-train-preview>
+  </div>
+  <div class="text-secondary">
+    <h3>Second Class</h3>
+    <app-train-preview
+      [coaches]="+trainDetails.secondClass.coaches"
+      [seats]="+trainDetails.secondClass.seats"
+      [type]="+trainDetails.secondClass.type"
+    ></app-train-preview>
+  </div>
+  <div class="text-secondary">
+    <h3>Third Class</h3>
+    <app-train-preview
+      [coaches]="+trainDetails.thirdClass.coaches"
+      [seats]="+trainDetails.thirdClass.seats"
+      [type]="+trainDetails.thirdClass.type"
+    ></app-train-preview>
+  </div>
+  
+</div>
+<div class="flex justify-center sm:justify-end">
+  <button (click)="addTrain()" hlmBtn class="text-white max-sm:w-[70%] mx-10 my-5">Submit</button>
+</div>
+    
+ 

@@ -1,0 +1,4 @@
+<div class="fixed  h-[100vh] lg:w-[15%] md:w-[20%] border-r-[1px] top-20 bg-white">
+    @for (card of drawerCards; track $index) {
+    <app-drawer-item [icon]="card.icon" [name]="card.name" [url]="card.url"/> }
+</div>

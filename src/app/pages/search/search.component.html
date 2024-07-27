@@ -1,0 +1,47 @@
+<div class="min-h-[80vh] mx-5">
+  <div
+    class="grid grid-cols-3 gap-3 items-center max-md:grid-cols-2 max-sm:grid-cols-1 mt-5"
+  >
+    <div>
+      <label for="" hlmLabel class="text-secondary">From</label>
+      <select
+        [(ngModel)]="searchItem.from"
+        name="type"
+        id="seat-type"
+        class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      >
+        @for (item of locations; track item.id) {
+        <option [value]="item.id">{{ item.place }}</option>
+        }
+      </select>
+      <span class="text-red-500 text-sm">{{searchItemError.from}}</span>
+    </div>
+    <div >
+      <label for="" hlmLabel class="text-secondary">To</label>
+      <select
+        [(ngModel)]="searchItem.to"
+        name="type"
+        id="seat-type"
+        class="mt-2 outline-none bg-white border border-gray-300 text-secondary text-sm rounded-lg focus-visible:ring-primary block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      >
+        @for (item of locations; track item.id) {
+        <option [value]="item.id">{{ item.place }}</option>
+        }
+      </select>
+      <span class="text-red-500 text-sm">{{searchItemError.to}}</span>
+    </div>
+    <div class="grid grid-cols-3 gap-3 w-full mb-auto">
+      <div class="col-span-2">
+        <label for="" hlmLabel class="text-secondary">Date</label>
+        <input
+          type="date"
+          hlmInput
+          class="w-full mt-2"
+          [(ngModel)]="searchItem.date"
+        />
+        <span class="text-red-500 text-sm">{{searchItemError.date}}</span>
+      </div>
+      <button hlmBtn class="text-white font-semibold mt-auto" [class.my-auto]="searchItemError.date" (click)="search()">Search</button>
+    </div>
+  </div>
+</div>
